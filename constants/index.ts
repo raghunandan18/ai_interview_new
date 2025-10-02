@@ -123,41 +123,31 @@ export const generator: CreateWorkflowDTO =
         "enterCondition": ""
       },
       "variableExtractionPlan": {
-        'output': [
-          {
-            "enum": [],
-            "type": "string",
-            "title": "role",
-            "description": "What role would you like to train for?"
-          },
-          {
-            "enum": [],
-            "type": "string",
-            "title": "type",
-            "description": "Are you aiming for a technical, behavioral, or mixed interview?"
-          },
-          {
-            "enum": [],
-            "type": "string",
-            "title": "level",
-            "description": "The job experience level."
-          },
-          {
-            "enum": [],
-            "type": "string",
-            "title": "amount",
-            "description": "How many questions would you like me to prepare for you?"
-          },
-          {
-            "enum": [],
-            "type": "string",
-            "title": "techstack",
-            "description": "A list of technologies to cover during the job interview."
+        "schema": {
+          "type": "object",
+          "properties": {
+            "role": {
+              "type": "string",
+              "description": "What role would you like to train for?"
+            },
+            "type": {
+              "type": "string",
+              "description": "Are you aiming for a technical, behavioral, or mixed interview?"
+            },
+            "level": {
+              "type": "string",
+              "description": "The job experience level."
+            },
+            "amount": {
+              "type": "string",
+              "description": "How many questions would you like me to prepare for you?"
+            },
+            "techstack": {
+              "type": "string",
+              "description": "A list of technologies to cover during the job interview."
+            }
           }
-        ]
-      },
-      "messagePlan": {
-        "firstMessage": "Hello {{username}}! Let's prepare your interview. I'll ask you a few questions and generate a perfect interview just for you. Are you ready? "
+        }
       },
       "toolIds": []
     },
@@ -218,15 +208,7 @@ export const generator: CreateWorkflowDTO =
         "name": "getUserData",
         "type": "apiRequest",
         "method": "POST",
-        "function": {
-          "name": "api_request_tool",
-          "parameters": {
-            "type": "object",
-            "required": [],
-            "properties": {}
-          },
-          "description": "API request tool"
-        },
+        "description": "API request tool",
         "messages": [
           {
             "role": "assistant",
@@ -330,38 +312,17 @@ End the conversation on a polite and positive note.
 
 export const feedbackSchema = z.object({
   totalScore: z.number(),
-  categoryScores: z.tuple([
+  categoryScores: z.array(
     z.object({
-      name: z.literal("Communication Skills"),
+      name: z.string(),
       score: z.number(),
       comment: z.string(),
-    }),
-    z.object({
-      name: z.literal("Technical Knowledge"),
-      score: z.number(),
-      comment: z.string(),
-    }),
-    z.object({
-      name: z.literal("Problem Solving"),
-      score: z.number(),
-      comment: z.string(),
-    }),
-    z.object({
-      name: z.literal("Cultural Fit"),
-      score: z.number(),
-      comment: z.string(),
-    }),
-    z.object({
-      name: z.literal("Confidence and Clarity"),
-      score: z.number(),
-      comment: z.string(),
-    }),
-  ]),
+    })
+  ),
   strengths: z.array(z.string()),
   areasForImprovement: z.array(z.string()),
   finalAssessment: z.string(),
 });
-
 export const interviewCovers = [
   "/adobe.png",
   "/amazon.png",
@@ -399,5 +360,16 @@ export const dummyInterviews: Interview[] = [
     questions: ["What is Node.js?"],
     finalized: false,
     createdAt: "2024-03-14T15:30:00Z",
+  },
+  {
+    id: "3",
+    userId: "amarendra",
+    role: "AI Engineer",
+    type: "Technical",
+    techstack: ["Python", "TensorFlow", "PyTorch", "NLP"],
+    level: "Senior",
+    questions: ["Explain transformer architecture"],
+    finalized: true,
+    createdAt: "2024-03-16T09:00:00Z",
   },
 ];

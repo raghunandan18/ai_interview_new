@@ -10,8 +10,8 @@ const monaSans = Mona_Sans({
 
 
 export const metadata: Metadata = {
-  title: "Prepwise",
-  description: "An AI-powered platform for preparing for mock interview.",
+  title: "Prepwise by Raghu Nandan",
+  description: "An AI-powered platform for preparing for mock interview, developed by Raghu Nandan.",
 };
 
 export default function RootLayout({
@@ -25,6 +25,9 @@ export default function RootLayout({
         className={`${monaSans.className} antialiased pattern`}>
           {children}
           <Toaster />
+          <footer className="text-center py-4 text-xs text-muted-foreground">
+            <p>© 2024 PrepAi - Developed by Raghu Nandan</p>
+          </footer>
       </body>
     </html>
   );

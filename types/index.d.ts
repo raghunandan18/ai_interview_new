@@ -12,9 +12,10 @@ interface Feedback {
   areasForImprovement: string[];
   finalAssessment: string;
   createdAt: string;
+  questions?: Array<{ question: string; answer: string }>; // Added for Q&A display in feedback
 }
 
-interface Interview {
+export interface Interview {
   id: string;
   role: string;
   level: string;
@@ -24,6 +25,7 @@ interface Interview {
   userId: string;
   type: string;
   finalized: boolean;
+  transcript?: SavedMessage[]; // Optional transcript for completed interviews
 }
 
 interface CreateFeedbackParams {
@@ -39,14 +41,7 @@ interface User {
   id: string;
 }
 
-interface InterviewCardProps {
-  interviewId?: string;
-  userId?: string;
-  role: string;
-  type: string;
-  techstack: string[];
-  createdAt?: string;
-}
+
 
 interface AgentProps {
   userName: string;
@@ -55,6 +50,9 @@ interface AgentProps {
   feedbackId?: string;
   type: "generate" | "interview";
   questions?: string[];
+  role?: string;
+  level?: string;
+  techstack?: string[];
 }
 
 interface RouteParams {

@@ -97,9 +97,9 @@ const AuthForm = ({ type }: { type: FormType }) => {
         {/* Logo and Heading */}
               <div className="flex flex-row gap-2 justify-center">
           <Image src="/logo.svg" alt="logo" height={32} width={38} />
-          <h2 className="text-primary-100">PrepAi</h2>
+          <h2 className="text-primary-100">Raghu Nandan's PrepAi</h2>
               </div>  
-              <h3>Practice job interviews with AI</h3>
+              <h3>Practice job interviews with Raghu Nandan's AI</h3>
             
         {/* Form */}
             <Form {...form}>
@@ -141,14 +141,15 @@ const AuthForm = ({ type }: { type: FormType }) => {
 
         {/* Footer link */}
             <p className="text-sm text-center text-muted-foreground">
-          {isSignIn ? "New to PrepAi? " : "Already have an account? "}
+          {isSignIn ? "New to Raghu Nandan's PrepAi? " : "Already have an account? "}
           <a
             href={isSignIn ? "/sign-up" : "/sign-in"}
             className="underline hover:text-primary-100 transition-colors cursor-pointer"
           >
             {isSignIn ? "Create an account" : "Sign in"}
                 </a>
-              </p>
+            </p>
+            <p className="text-xs text-center text-muted-foreground mt-4">© 2024 Raghu Nandan's AI Interview Platform</p>
             </div>
         </div>
     )

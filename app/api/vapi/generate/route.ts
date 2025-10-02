@@ -32,14 +32,22 @@ export async function POST(request: Request) {
       techstack: techstack.split(","),
       questions: JSON.parse(questions),
       userId: userid,
-      finalized: true,
+      finalized: false, // Interview is created but not completed yet
       coverImage: getRandomInterviewCover(),
       createdAt: new Date().toISOString(),
+      completedAt: null,
+      callData: null,
+      feedback: null
     };
 
-    await db.collection("interviews").add(interview);
+    const docRef = await db.collection("interviews").add(interview);
+    const interviewId = docRef.id;
 
-    return Response.json({ success: true }, { status: 200 });
+    return Response.json({ 
+      success: true, 
+      interviewId: interviewId,
+      message: "Interview created successfully. You can now start the call."
+    }, { status: 200 });
   } catch (error) {
     console.error("Error:", error);
     return Response.json({ success: false, error: error }, { status: 500 });
